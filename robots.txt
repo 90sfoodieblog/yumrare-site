@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Sitemap.xml
+Sitemap: https://yumrare.com/
+Sitemap.xml
