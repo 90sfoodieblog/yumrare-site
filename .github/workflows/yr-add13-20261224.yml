@@ -1,0 +1,24 @@
+name: yr-add13-20261224
+on:
+  push:
+    paths:
+      - ".github/workflows/yr-add13-20261224.yml"
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip package into repo root
+        run: |
+          unzip -o yr-add13-20261224.zip -d .
+          rm -f yr-add13-20261224.zip
+          rm -f .github/workflows/yr-add13-20261224.yml
+      - name: Commit unpacked files
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "YumRare add 13 items and Fuego crown 20261224" || echo "nothing to commit"
+          git push
